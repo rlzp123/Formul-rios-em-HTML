@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cadastro de Visitantes — Condomínio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <main class="wrap">
+    <header>
+<div class="logo">
+  <img src="./img/990382.jpg" alt="Logo Hotel Continental">
+</div>
+      
+      <div>
+        <h1>Cadastro de Visitantes — Condomínio</h1>
+        <p>Formulário para controle de entradas</p>
+      </div>
+    </header>
+
+    <section class="card">
+      <h2>Registrar Visita</h2>
+      <p class="hint">Campos com * são obrigatórios.</p>
+
+      <form id="visit-form" novalidate>
+        
+        <div>
+          <label for="visitor-name">Nome do visitante *</label>
+          <input id="visitor-name" type="text" required placeholder="Nome completo" />
+        </div>
+
+        <div>
+          <label for="visitor-cpf">CPF</label>
+          <input id="visitor-cpf" type="text" placeholder="000.000.000-00" />
+        </div>
+
+        <div>
+          <label for="visitor-phone">Telefone *</label>
+          <input id="visitor-phone" type="tel" required placeholder="(XX) 9XXXX-XXXX" />
+        </div>
+
+        <div>
+          <label for="visitor-email">E-mail</label>
+          <input id="visitor-email" type="email" placeholder="exemplo@email.com" />
+        </div>
+
+        <div class="full">
+          <label for="resident-name">Morador a ser visitado *</label>
+          <input id="resident-name" type="text" required placeholder="Nome do morador" />
+        </div>
+
+        <div>
+          <label for="apartment">Apartamento e Bloco *</label>
+          <input id="apartment" type="text" placeholder="Ex: Bloco B - 203" />
+        </div>
+
+
+        <div>
+          <label for="vehicle-model">Marca do Carro e a Placa</label>
+          <input id="vehicle-model" type="text" placeholder="Marca / Placa" />
+        </div>
+
+
+        <div>
+          <label for="visitor-cpf">Dia e Horário *</label>
+          <input id="visitor-cpf" type="text" placeholder="DD/MM/AAAA       Ex.:m13hr" />
+        </div>
+
+
+
+        <div>
+          <label for="visit-purpose">Finalidade *</label>
+          <select id="visit-purpose" required>
+            <option value="">Selecione</option>
+            <option>Entrega</option>
+            <option>Prestador de serviço</option>
+            <option>Família / Amigo</option>
+            <option>Visita comercial</option>
+            <option>Outros</option>
+          </select>
+        </div>
+
+        <div class="actions full">
+          <button type="reset" class="secondary">Limpar</button>
+          <button type="submit">Registrar</button>
+        </div>
+
+
+        <div id="messages" class="full"></div>
+
+      </form>
+    </section>
+  </main>
+
+
+<script>
+  (function(){
+    const form = document.getElementById('visit-form');
+    const messages = document.getElementById('messages');
+
+    if(!form || !messages){
+      console.error('Form ou mensajes não encontrados. Verifique os IDs visit-form e messages');
+      return;
+    }
+
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+
+      // checa todos os campos com atributo required dentro do form
+      const requiredEls = Array.from(form.querySelectorAll('[required]'));
+      let valid = true;
+      const firstInvalid = requiredEls.find(el => {
+        // inputs/textarea/select
+        if (el.type === 'checkbox' || el.type === 'radio') {
+          return !el.checked;
+        }
+        // select: valor vazio -> inválido
+        if (el.tagName === 'SELECT') {
+          return !el.value || el.value.trim() === '';
+        }
+        // outros inputs/textareas
+        return !el.value || el.value.toString().trim() === '';
+      });
+
+      if (firstInvalid) valid = false;
+
+      if (!valid) {
+        messages.innerHTML = '<div class="error">⚠ Preencha todos os campos obrigatórios.</div>';
+        messages.scrollIntoView({behavior: 'smooth'});
+        return;
+      }
+
+      // Tudo ok: mensagem de sucesso
+      messages.innerHTML = '<div class="success">✔ Cadastro concluído com sucesso!</div>';
+      messages.scrollIntoView({behavior: 'smooth'});
+
+      // opcional: limpar o formulário depois de 1.2s
+      setTimeout(() => form.reset(), 1200);
+
+      // opcional: remover a mensagem depois de 4s
+      setTimeout(() => { messages.innerHTML = ''; }, 4000);
+    });
+  })();
+</script>
+
+</body>
+</html>
